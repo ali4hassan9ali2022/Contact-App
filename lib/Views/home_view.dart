@@ -6,6 +6,7 @@ import 'package:contact/Core/app_images.dart';
 import 'package:contact/Model/contact_model.dart';
 import 'package:contact/Widgets/add_contact.dart';
 import 'package:contact/Widgets/empty_list_widget.dart';
+import 'package:contact/Widgets/floating_action_button_widget.dart';
 import 'package:contact/Widgets/grid_view_contact.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -25,7 +26,6 @@ class _HomeViewState extends State<HomeView> {
   Future<void> selectImage() async {
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-
     if (image != null) {
       setState(() {
         pickedImage = image;
@@ -73,53 +73,52 @@ class _HomeViewState extends State<HomeView> {
       ),
       backgroundColor: AppColor.darkBlue,
       body: AppHelper.contacts.isEmpty ? EmptyListWidget() : GridViewContact(),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          showModalBottomSheet(
-            isScrollControlled: true,
-            backgroundColor: AppColor.darkBlue,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(40),
-                topRight: Radius.circular(40),
-              ),
-            ),
-            context: context,
-            builder: (context) {
-              return StatefulBuilder(
-                builder: (context, setState) {
-                  return Padding(
-                    padding: EdgeInsets.only(
-                      right: 18,
-                      left: 18,
-                      bottom: MediaQuery.of(context).viewInsets.bottom,
-                    ),
-                    child: SingleChildScrollView(
-                      child: AddContact(
-                        addNewContact: () {
-                          addNewContact();
-                          log(AppHelper.contacts.length.toString());
-                        },
-                        nameController: nameController,
-                        emailController: emailController,
-                        phoneController: phoneController,
-                        onTap: () {
-                          setState(() {
-                            selectImage();
-                          });
-                        },
-                        pickedImage: pickedImage,
-                      ),
-                    ),
-                  );
+      floatingActionButton: AppHelper.contacts.isEmpty
+          ? FloatingActionButtonWidget(
+              addContactWidget: AddContact(
+                addNewContact: () {
+                  addNewContact();
+                  log(AppHelper.contacts.length.toString());
                 },
-              );
-            },
-          );
-        },
-        backgroundColor: AppColor.gold,
-        child: Icon(Icons.add),
-      ),
+                nameController: nameController,
+                emailController: emailController,
+                phoneController: phoneController,
+                onTap: () async {
+                  await selectImage();
+                },
+                pickedImage: pickedImage,
+              ),
+            )
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                FloatingActionButton(
+                  onPressed: () {
+                    setState(() {
+                      AppHelper.contacts.removeLast();
+                    });
+                  },
+                  backgroundColor: Colors.red,
+                  child: Icon(Icons.delete, color: Colors.white),
+                ),
+                SizedBox(height: 8),
+                FloatingActionButtonWidget(
+                  addContactWidget: AddContact(
+                    addNewContact: () {
+                      addNewContact();
+                      log(AppHelper.contacts.length.toString());
+                    },
+                    nameController: nameController,
+                    emailController: emailController,
+                    phoneController: phoneController,
+                    onTap: () async {
+                      await selectImage();
+                    },
+                    pickedImage: pickedImage,
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }
