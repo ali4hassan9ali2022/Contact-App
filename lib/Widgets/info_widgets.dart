@@ -11,6 +11,12 @@ class InfoWidget extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: AppStyles.fontStyleMedium16(),
+        border: UnderlineInputBorder(
+          borderSide: BorderSide(color: AppColor.gold),
+        ),
+        focusedBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: AppColor.gold),
+        ),
         enabledBorder: UnderlineInputBorder(
           borderSide: BorderSide(color: AppColor.gold),
         ),
