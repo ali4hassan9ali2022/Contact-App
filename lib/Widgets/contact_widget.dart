@@ -9,9 +9,6 @@ class ContactWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 27),
-      width: 177,
-      height: 286,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: AppColor.gold,
