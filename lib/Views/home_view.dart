@@ -1,7 +1,7 @@
 import 'package:contact/Core/app_color.dart';
 import 'package:contact/Core/app_images.dart';
 import 'package:contact/Widgets/add_contact.dart';
-import 'package:contact/Widgets/empty_list_widget.dart';
+import 'package:contact/Widgets/contact_widget.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatelessWidget {
@@ -16,7 +16,7 @@ class HomeView extends StatelessWidget {
         title: Image.asset(AppImages.logo, height: 40),
       ),
       backgroundColor: AppColor.darkBlue,
-      body: EmptyListWidget(),
+      body: ContactWidget(),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           showModalBottomSheet(
