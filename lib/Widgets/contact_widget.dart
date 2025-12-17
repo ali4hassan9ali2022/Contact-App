@@ -5,8 +5,9 @@ import 'package:contact/Model/contact_model.dart';
 import 'package:flutter/material.dart';
 
 class ContactWidget extends StatelessWidget {
-  const ContactWidget({super.key, required this.contactModel});
+  const ContactWidget({super.key, required this.contactModel, this.deleteOnTap});
   final ContactModel contactModel;
+  final Function()? deleteOnTap;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -74,24 +75,27 @@ class ContactWidget extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 16),
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.red,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.delete, color: Colors.white),
-                      Text(
-                        "  Delete",
-                        style: AppStyles.fontStyleMedium10().copyWith(
-                          color: AppColor.white,
+                GestureDetector(
+                  onTap: deleteOnTap,
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.red,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.delete, color: Colors.white),
+                        Text(
+                          "  Delete",
+                          style: AppStyles.fontStyleMedium10().copyWith(
+                            color: AppColor.white,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ],

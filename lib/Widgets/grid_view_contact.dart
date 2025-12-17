@@ -3,8 +3,8 @@ import 'package:contact/Widgets/contact_widget.dart';
 import 'package:flutter/material.dart';
 
 class GridViewContact extends StatelessWidget {
-  const GridViewContact({super.key});
-
+  const GridViewContact({super.key, required this.onDelete});
+  final Function(int index) onDelete;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -19,6 +19,9 @@ class GridViewContact extends StatelessWidget {
         ),
         itemBuilder: (context, index) {
           return ContactWidget(
+            deleteOnTap: () {
+              onDelete(index);
+            },
             contactModel: AppHelper.contacts[index],
           );
         },

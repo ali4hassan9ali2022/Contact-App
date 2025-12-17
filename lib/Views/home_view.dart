@@ -6,9 +6,9 @@ import 'package:contact/Core/app_images.dart';
 import 'package:contact/Model/contact_model.dart';
 import 'package:contact/Widgets/add_contact.dart';
 import 'package:contact/Widgets/empty_list_widget.dart';
-import 'package:contact/Widgets/floating_action_button_widget.dart';
 import 'package:contact/Widgets/grid_view_contact.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 class HomeView extends StatefulWidget {
@@ -33,6 +33,7 @@ class _HomeViewState extends State<HomeView> {
     }
   }
 
+  //! Function Add New Contact
   void addNewContact() {
     if (nameController.text.isNotEmpty &&
         emailController.text.isNotEmpty &&
@@ -52,15 +53,13 @@ class _HomeViewState extends State<HomeView> {
         phoneController.clear();
         pickedImage = null;
       });
-      Navigator.of(context).pop();
+      GoRouter.of(context).pop();
+    } else {
+      GoRouter.of(context).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Please fill all fields and select an image")),
+      );
     }
-  }
-
-  late Container container;
-  @override
-  void initState() {
-    container = Container();
-    super.initState();
   }
 
   @override
@@ -72,27 +71,22 @@ class _HomeViewState extends State<HomeView> {
         title: Image.asset(AppImages.logo, height: 40),
       ),
       backgroundColor: AppColor.darkBlue,
-      body: AppHelper.contacts.isEmpty ? EmptyListWidget() : GridViewContact(),
+      body: AppHelper.contacts.isEmpty
+          ? EmptyListWidget()
+          : GridViewContact(
+              onDelete: (index) {
+                setState(() {
+                  AppHelper.contacts.removeAt(index);
+                });
+              },
+            ),
       floatingActionButton: AppHelper.contacts.isEmpty
-          ? FloatingActionButtonWidget(
-              addContactWidget: AddContact(
-                addNewContact: () {
-                  addNewContact();
-                  log(AppHelper.contacts.length.toString());
-                },
-                nameController: nameController,
-                emailController: emailController,
-                phoneController: phoneController,
-                onTap: () async {
-                  await selectImage();
-                },
-                pickedImage: pickedImage,
-              ),
-            )
+          ? buildFloatingAction()
           : Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 FloatingActionButton(
+                  //! Delete Last Contact
                   onPressed: () {
                     setState(() {
                       AppHelper.contacts.removeLast();
@@ -102,23 +96,60 @@ class _HomeViewState extends State<HomeView> {
                   child: Icon(Icons.delete, color: Colors.white),
                 ),
                 SizedBox(height: 8),
-                FloatingActionButtonWidget(
-                  addContactWidget: AddContact(
-                    addNewContact: () {
-                      addNewContact();
-                      log(AppHelper.contacts.length.toString());
-                    },
-                    nameController: nameController,
-                    emailController: emailController,
-                    phoneController: phoneController,
-                    onTap: () async {
-                      await selectImage();
-                    },
-                    pickedImage: pickedImage,
-                  ),
-                ),
+                AppHelper.contacts.length <= 5
+                    ? buildFloatingAction()
+                    : SizedBox(),
               ],
             ),
+    );
+  }
+
+  buildFloatingAction() {
+    return FloatingActionButton(
+      onPressed: () {
+        showModalBottomSheet(
+          isScrollControlled: true,
+          backgroundColor: AppColor.darkBlue,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(40),
+              topRight: Radius.circular(40),
+            ),
+          ),
+          context: context,
+          builder: (context) {
+            return StatefulBuilder(
+              builder: (context, setStateSheet) {
+                return Padding(
+                  padding: EdgeInsets.only(
+                    right: 18,
+                    left: 18,
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                  ),
+                  child: SingleChildScrollView(
+                    child: AddContact(
+                      addNewContact: () {
+                        addNewContact();
+                        log(AppHelper.contacts.length.toString());
+                      },
+                      nameController: nameController,
+                      emailController: emailController,
+                      phoneController: phoneController,
+                      onPickImage: () async {
+                        await selectImage();
+                        setStateSheet(() {});
+                      },
+                      pickedImage: pickedImage,
+                    ),
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+      backgroundColor: AppColor.gold,
+      child: Icon(Icons.add),
     );
   }
 }
