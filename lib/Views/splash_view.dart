@@ -1,6 +1,8 @@
 import 'package:contact/Core/app_color.dart';
 import 'package:contact/Core/app_images.dart';
+import 'package:contact/Core/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -41,7 +43,7 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
   }
   void initSlidingAnimation() {
     animationController =
-        AnimationController(vsync: this, duration: const Duration(seconds: 1));
+        AnimationController(vsync: this, duration: const Duration(seconds: 2));
     slidingAnimation =
         Tween<Offset>(begin: const Offset(0, 2), end: Offset.zero)
             .animate(animationController);
@@ -50,9 +52,9 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
 
   void navigateToHomeView() {
     Future.delayed(
-      const Duration(seconds: 2),
+      const Duration(seconds: 3),
       () {
-        // GoRouter.of(context).push(AppRouter.kHomeView);
+        GoRouter.of(context).push(AppRouter.homeView);
       },
     );
   }
