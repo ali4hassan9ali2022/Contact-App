@@ -1,11 +1,12 @@
+import 'dart:io';
 import 'package:contact/Core/app_color.dart';
-import 'package:contact/Core/app_images.dart';
 import 'package:contact/Core/app_styles.dart';
+import 'package:contact/Model/contact_model.dart';
 import 'package:flutter/material.dart';
 
 class ContactWidget extends StatelessWidget {
-  const ContactWidget({super.key});
-
+  const ContactWidget({super.key, required this.contactModel});
+  final ContactModel contactModel;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -20,8 +21,8 @@ class ContactWidget extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-                child: Image.asset(
-                  AppImages.textImage,
+                child: Image.file(
+                  File(contactModel.image),
                   height: 170,
                   width: double.infinity,
                   fit: BoxFit.cover,
@@ -34,7 +35,12 @@ class ContactWidget extends StatelessWidget {
                   color: AppColor.gold,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text("Leo Messi", style: AppStyles.fontStyleMedium14()),
+                child: Text(
+                  contactModel.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppStyles.fontStyleMedium14(),
+                ),
               ),
             ],
           ),
@@ -47,8 +53,10 @@ class ContactWidget extends StatelessWidget {
                   children: [
                     Icon(Icons.email),
                     Text(
-                      "  leomessi.route@gmail.com",
+                      "  ${contactModel.email}",
                       style: AppStyles.fontStyleMedium10(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
@@ -58,14 +66,17 @@ class ContactWidget extends StatelessWidget {
                     Icon(Icons.phone),
                     SizedBox(width: 2),
                     Text(
-                      "    +201666666666",
+                      "    ${contactModel.phone}",
                       style: AppStyles.fontStyleMedium10(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
                 SizedBox(height: 16),
                 Container(
                   width: double.infinity,
+                  padding: EdgeInsets.symmetric(vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.red,
                     borderRadius: BorderRadius.circular(6),

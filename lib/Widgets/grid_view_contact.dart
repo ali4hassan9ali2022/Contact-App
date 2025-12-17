@@ -1,3 +1,4 @@
+import 'package:contact/Core/app_helper.dart';
 import 'package:contact/Widgets/contact_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +10,7 @@ class GridViewContact extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
       child: GridView.builder(
-        itemCount: 10,
+        itemCount: AppHelper.contacts.length,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           mainAxisSpacing: 16,
@@ -17,7 +18,9 @@ class GridViewContact extends StatelessWidget {
           childAspectRatio: 177 / 286,
         ),
         itemBuilder: (context, index) {
-          return ContactWidget();
+          return ContactWidget(
+            contactModel: AppHelper.contacts[index],
+          );
         },
       ),
     );
