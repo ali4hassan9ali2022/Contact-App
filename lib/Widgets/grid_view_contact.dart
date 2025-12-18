@@ -15,7 +15,7 @@ class GridViewContact extends StatelessWidget {
           crossAxisCount: 2,
           mainAxisSpacing: 16,
           crossAxisSpacing: 16,
-          childAspectRatio: 177 / 286,
+          childAspectRatio: 0.55,
         ),
         itemBuilder: (context, index) {
           return ContactWidget(

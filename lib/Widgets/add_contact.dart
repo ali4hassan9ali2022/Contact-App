@@ -41,30 +41,29 @@ class AddContact extends StatelessWidget {
         CustomTextField(
           hintText: "Enter User Name",
           controller: nameController,
+          keyboardType: TextInputType.name,
         ),
         const SizedBox(height: 9),
 
         CustomTextField(
           hintText: "Enter User Email",
           controller: emailController,
+          keyboardType: TextInputType.emailAddress,
         ),
         const SizedBox(height: 9),
 
         CustomTextField(
           hintText: "Enter User Phone",
+          keyboardType: TextInputType.phone,
           controller: phoneController,
         ),
 
         const SizedBox(height: 16),
 
-        GestureDetector(
-          onTap: addNewContact,
-          child: AddNewContact(),
-        ),
+        GestureDetector(onTap: addNewContact, child: AddNewContact()),
 
         const SizedBox(height: 50),
       ],
     );
   }
 }
-

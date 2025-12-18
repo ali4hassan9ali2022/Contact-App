@@ -52,7 +52,7 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
 
   void navigateToHomeView() {
     Future.delayed(
-      const Duration(seconds: 3),
+      const Duration(seconds: 4),
       () {
         GoRouter.of(context).push(AppRouter.homeView);
       },
